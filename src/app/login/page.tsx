@@ -18,32 +18,52 @@ export default function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (loading) return;
+
     setError("");
     setLoading(true);
 
     try {
+      // STEP 1: Authenticate using Better Auth
       const result = await signIn.email({
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         password,
       });
 
       if (result.error) {
-        setError(result.error.message || "Invalid email or password.");
+        setError(
+          result.error.message || "Invalid email or password."
+        );
         return;
       }
 
+      // STEP 2: Verify that the browser has an authenticated session
       const sessionResponse = await fetch("/api/auth/get-session", {
         method: "GET",
         cache: "no-store",
-        credentials: "include",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json",
+        },
       });
 
       if (!sessionResponse.ok) {
-        throw new Error("Unable to retrieve your account session.");
+        throw new Error(
+          `Session verification failed (${sessionResponse.status}). Please try again.`
+        );
       }
 
       const sessionData = await sessionResponse.json();
-      const role = sessionData?.user?.role;
+
+      if (!sessionData?.user?.id) {
+        throw new Error(
+          "Your credentials were accepted, but your login session could not be established. Please check your browser cookies and authentication configuration."
+        );
+      }
+
+      // STEP 3: Redirect according to the actual database role
+      const role = sessionData.user.role;
 
       switch (role) {
         case "admin":
@@ -55,9 +75,13 @@ export default function LoginPage() {
           break;
 
         case "customer":
-        default:
           router.replace("/");
           break;
+
+        default:
+          throw new Error(
+            "Your account has an unrecognised role. Please contact the administrator."
+          );
       }
 
       router.refresh();
