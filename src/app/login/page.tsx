@@ -55,21 +55,24 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-[#F8F6F0] flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
+
         <Link href="/" className="flex items-center justify-center gap-3 mb-10">
           <div className="w-12 h-12 rounded-full bg-[#173D32] flex items-center justify-center">
             <Utensils className="text-[#D7A66A]" size={23} />
           </div>
+
           <div>
             <h1 className="text-2xl font-serif font-bold text-[#173D32]">
-              SAVORIA
+              MORROW & THYME
             </h1>
             <p className="text-[10px] tracking-[4px] text-[#A77A48]">
-              THE ART OF DINING
+              A MODERN DINING EXPERIENCE
             </p>
           </div>
         </Link>
 
         <div className="bg-white rounded-2xl shadow-xl shadow-[#173D32]/5 p-8 sm:p-10 border border-[#E9E4D8]">
+
           <p className="text-xs tracking-[3px] uppercase text-[#A77A48] font-semibold mb-3">
             Welcome back
           </p>
@@ -83,6 +86,7 @@ export default function LoginPage() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+
             <div>
               <label className="block text-sm font-medium text-[#173D32] mb-2">
                 Email address
@@ -127,7 +131,10 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+              <div
+                role="alert"
+                className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700"
+              >
                 {error}
               </div>
             )}
@@ -140,6 +147,7 @@ export default function LoginPage() {
               {loading ? "Signing in..." : "Sign in"}
               {!loading && <ArrowRight size={17} />}
             </button>
+
           </form>
 
           <div className="relative my-7">
@@ -155,11 +163,13 @@ export default function LoginPage() {
               Create account
             </Link>
           </p>
+
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-7">
-          SAVORIA · A memorable dining experience
+          MORROW & THYME · A memorable dining experience
         </p>
+
       </div>
     </main>
   );

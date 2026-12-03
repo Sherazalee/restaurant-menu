@@ -65,6 +65,7 @@ export default function RegisterPage() {
   return (
     <main className="min-h-screen bg-[#F8F6F0] flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
+
         <Link href="/" className="flex items-center justify-center gap-3 mb-10">
           <div className="w-12 h-12 rounded-full bg-[#173D32] flex items-center justify-center">
             <Utensils className="text-[#D7A66A]" size={23} />
@@ -72,15 +73,17 @@ export default function RegisterPage() {
 
           <div>
             <h1 className="text-2xl font-serif font-bold text-[#173D32]">
-              SAVORIA
+              MORROW & THYME
             </h1>
+
             <p className="text-[10px] tracking-[4px] text-[#A77A48]">
-              THE ART OF DINING
+              A MODERN DINING EXPERIENCE
             </p>
           </div>
         </Link>
 
         <div className="bg-white rounded-2xl shadow-xl shadow-[#173D32]/5 p-8 sm:p-10 border border-[#E9E4D8]">
+
           <p className="text-xs tracking-[3px] uppercase text-[#A77A48] font-semibold mb-3">
             Join our table
           </p>
@@ -94,6 +97,7 @@ export default function RegisterPage() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+
             <div>
               <label className="block text-sm font-medium text-[#173D32] mb-2">
                 Full name
@@ -174,7 +178,10 @@ export default function RegisterPage() {
             </div>
 
             {error && (
-              <div className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+              <div
+                role="alert"
+                className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700"
+              >
                 {error}
               </div>
             )}
@@ -187,6 +194,7 @@ export default function RegisterPage() {
               {loading ? "Creating account..." : "Create account"}
               {!loading && <ArrowRight size={17} />}
             </button>
+
           </form>
 
           <div className="border-t border-[#E9E4D8] my-7" />
@@ -200,11 +208,13 @@ export default function RegisterPage() {
               Sign in
             </Link>
           </p>
+
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-7">
-          SAVORIA · The Art of Dining
+          MORROW & THYME · The Art of Dining
         </p>
+
       </div>
     </main>
   );
