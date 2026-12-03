@@ -12,7 +12,10 @@ export class AuthorizationError extends Error {
   }
 }
 
-// Get the currently authenticated user
+// ==========================================
+// GET CURRENT AUTHENTICATED USER
+// ==========================================
+
 export async function getCurrentUser() {
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -21,18 +24,27 @@ export async function getCurrentUser() {
   return session?.user ?? null;
 }
 
-// Require any authenticated account
+// ==========================================
+// REQUIRE AUTHENTICATED ACCOUNT
+// ==========================================
+
 export async function requireUser() {
   const currentUser = await getCurrentUser();
 
   if (!currentUser) {
-    throw new AuthorizationError("Authentication required.", 401);
+    throw new AuthorizationError(
+      "Authentication required.",
+      401
+    );
   }
 
   return currentUser;
 }
 
-// Require a customer account
+// ==========================================
+// REQUIRE CUSTOMER ACCOUNT
+// ==========================================
+
 export async function requireCustomer() {
   const currentUser = await requireUser();
 
@@ -46,13 +58,53 @@ export async function requireCustomer() {
   return currentUser;
 }
 
-// Require an administrator account
+// ==========================================
+// REQUIRE ADMINISTRATOR
+// ==========================================
+
 export async function requireAdmin() {
   const currentUser = await requireUser();
 
   if (currentUser.role !== "admin") {
     throw new AuthorizationError(
       "Administrator access required.",
+      403
+    );
+  }
+
+  return currentUser;
+}
+
+// ==========================================
+// REQUIRE STAFF ACCOUNT
+// ==========================================
+
+export async function requireStaff() {
+  const currentUser = await requireUser();
+
+  if (currentUser.role !== "staff") {
+    throw new AuthorizationError(
+      "Staff access required.",
+      403
+    );
+  }
+
+  return currentUser;
+}
+
+// ==========================================
+// REQUIRE STAFF OR ADMIN
+// ==========================================
+
+export async function requireStaffOrAdmin() {
+  const currentUser = await requireUser();
+
+  if (
+    currentUser.role !== "staff" &&
+    currentUser.role !== "admin"
+  ) {
+    throw new AuthorizationError(
+      "Staff or administrator access required.",
       403
     );
   }

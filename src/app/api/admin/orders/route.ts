@@ -4,19 +4,20 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { orders, orderItems, user } from "@/lib/db/schema";
 import {
-  requireAdmin,
+  requireStaffOrAdmin,
   AuthorizationError,
 } from "@/lib/authorization";
 
 export const runtime = "nodejs";
 
 // ==========================================
-// GET: ALL CUSTOMER ORDERS (ADMIN ONLY)
+// GET: VIEW CUSTOMER ORDERS
+// STAFF AND ADMIN ONLY
 // ==========================================
 
 export async function GET() {
   try {
-    await requireAdmin();
+    await requireStaffOrAdmin();
 
     const rows = await db
       .select({
@@ -24,9 +25,13 @@ export async function GET() {
         status: orders.status,
         total: orders.total,
         createdAt: orders.createdAt,
+        cancellationReason: orders.cancellationReason,
+        cancelledBy: orders.cancelledBy,
+
         customerId: user.id,
         customerName: user.name,
         customerEmail: user.email,
+
         itemId: orderItems.id,
         itemName: orderItems.itemName,
         quantity: orderItems.quantity,
@@ -45,6 +50,8 @@ export async function GET() {
         status: string;
         total: string;
         createdAt: Date;
+        cancellationReason: string | null;
+        cancelledBy: string | null;
         customerId: string;
         customerName: string;
         customerEmail: string;
@@ -67,6 +74,8 @@ export async function GET() {
           status: row.status,
           total: row.total,
           createdAt: row.createdAt,
+          cancellationReason: row.cancellationReason,
+          cancelledBy: row.cancelledBy,
           customerId: row.customerId,
           customerName: row.customerName,
           customerEmail: row.customerEmail,
@@ -96,6 +105,8 @@ export async function GET() {
         { status: error.status }
       );
     }
+
+    console.error("Order retrieval failed:", error);
 
     return Response.json(
       { error: "Unable to retrieve customer orders." },

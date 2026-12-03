@@ -15,6 +15,7 @@ import {
   Loader2,
   RefreshCw,
   Menu,
+  Users,
 } from "lucide-react";
 import { useSession, signOut } from "@/lib/auth-client";
 
@@ -223,6 +224,14 @@ export default function AdminDashboard() {
             >
               <ShoppingBag size={19} />
               Order Management
+            </Link>
+
+            <Link
+              href="/admin/staff"
+              className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"
+            >
+              <Users size={19} />
+              Staff Management
             </Link>
 
           </nav>

@@ -33,20 +33,41 @@ export default function LoginPage() {
       }
 
       const sessionResponse = await fetch("/api/auth/get-session", {
+        method: "GET",
         cache: "no-store",
+        credentials: "include",
       });
 
-      const sessionData = await sessionResponse.json();
+      if (!sessionResponse.ok) {
+        throw new Error("Unable to retrieve your account session.");
+      }
 
-      if (sessionData?.user?.role === "admin") {
-        router.push("/admin");
-      } else {
-        router.push("/");
+      const sessionData = await sessionResponse.json();
+      const role = sessionData?.user?.role;
+
+      switch (role) {
+        case "admin":
+          router.replace("/admin");
+          break;
+
+        case "staff":
+          router.replace("/staff");
+          break;
+
+        case "customer":
+        default:
+          router.replace("/");
+          break;
       }
 
       router.refresh();
-    } catch {
-      setError("Unable to sign in. Please try again.");
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to sign in. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -82,7 +103,7 @@ export default function LoginPage() {
           </h2>
 
           <p className="text-sm text-gray-500 mb-8">
-            Access your orders and enjoy your favourite meals.
+            Access your account and enjoy your favourite meals.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
